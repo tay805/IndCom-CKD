@@ -1,0 +1,13 @@
+{
+ "fixed_on": "2026-12-11, before any blend run; attempt 4 of new-method attempts on the same development folds (a/b/c, d/e, this)",
+ "folds": "same leave-one-cycle-out folds and partitions as protocol.json; 2021-2023 not touched",
+ "inputs": "per fold and seed: the decision rule's combined cumulative probabilities (that fold's frozen tree, linear model and w, unchanged) and the equation-informed cumulative probabilities (protocol_eq.json, seed s)",
+ "blend": "C = (1 - v) * C_decision_rule + v * C_equation, v in {0.0, 0.1, ..., 1.0}",
+ "thresholds": "phase3 rule: grid 0.10-0.90 step 0.05, class-weighted binary error per cut-off summed over seeds, ties -> closest to 0.5; refit for each v on val_tune",
+ "selection": "v with minimum seed-mean macro-MAE on val_tune; ties within 1e-9 -> smallest v (v=0 is the decision rule)",
+ "candidate_name": "f_blend",
+ "comparison": "f_blend vs decision rule, equation-informed e_eq_thr and CatBoost, pooled over folds and per fold; paired sign-flip permutation test on stage-weighted macro-MAE plus cluster-level version, Holm over comparisons with f_blend; stage-stratified bootstrap 95% CI",
+ "claim_rule": "'better than the decision rule' only if Holm-corrected pooled permutation p<0.05 and the CI excludes 0",
+ "stop_rule": "if not better than the decision rule, report it, do not reuse 2021-2023, and stop new-method attempts unless the user decides otherwise",
+ "secondary_test": "only if better: refit on all 2011-2020 and evaluate once on 2021-2023 (already opened once; disclosed)"
+}

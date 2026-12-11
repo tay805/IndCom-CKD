@@ -1,0 +1,21 @@
+{
+ "tree": "catboost",
+ "linear": "ordinal",
+ "w": 0.7,
+ "t": [
+  0.5,
+  0.5,
+  0.4,
+  0.45
+ ],
+ "macro_mae_mean": 0.5565646303545957,
+ "macro_mae_sd": 0.007203250028892031,
+ "base_run_fingerprints": {
+  "catboost": "1842bd9f287ad5d79965f4259c7427aa69b590382fac61ca2f6480ace0d850d0",
+  "lightgbm": "1842bd9f287ad5d79965f4259c7427aa69b590382fac61ca2f6480ace0d850d0",
+  "xgboost": "1842bd9f287ad5d79965f4259c7427aa69b590382fac61ca2f6480ace0d850d0",
+  "logreg": "1842bd9f287ad5d79965f4259c7427aa69b590382fac61ca2f6480ace0d850d0",
+  "ordinal": "1842bd9f287ad5d79965f4259c7427aa69b590382fac61ca2f6480ace0d850d0",
+  "mlp": "1842bd9f287ad5d79965f4259c7427aa69b590382fac61ca2f6480ace0d850d0"
+ }
+}

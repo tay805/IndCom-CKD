@@ -1,0 +1,21 @@
+{
+ "tree": "lightgbm",
+ "linear": "mlp",
+ "w": 0.5,
+ "t": [
+  0.45,
+  0.4,
+  0.5,
+  0.4
+ ],
+ "macro_mae_mean": 0.5513985934652145,
+ "macro_mae_sd": 0.01240470533087968,
+ "base_run_fingerprints": {
+  "catboost": "f11a389b53870a1602a7b42d4ec40bfbf0214d93b552c20bfe400e4a755ce302",
+  "lightgbm": "f11a389b53870a1602a7b42d4ec40bfbf0214d93b552c20bfe400e4a755ce302",
+  "xgboost": "f11a389b53870a1602a7b42d4ec40bfbf0214d93b552c20bfe400e4a755ce302",
+  "logreg": "f11a389b53870a1602a7b42d4ec40bfbf0214d93b552c20bfe400e4a755ce302",
+  "ordinal": "f11a389b53870a1602a7b42d4ec40bfbf0214d93b552c20bfe400e4a755ce302",
+  "mlp": "f11a389b53870a1602a7b42d4ec40bfbf0214d93b552c20bfe400e4a755ce302"
+ }
+}

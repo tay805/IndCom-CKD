@@ -1,0 +1,18 @@
+methods,setting,value,status
+all,data split,"train/val_select/val_tune = 60/20/20 of NHANES 2011-2016, stratified by cycle x stage, seed 20261210; test = 2017-Mar 2020; extended = 2021-2023",set
+all,preprocessing,median imputation fitted on train + missing indicators + standardisation fitted on train,set
+all,augmentation,none,set
+all,class weighting,"inverse class frequency on train (balanced), applied to training loss and early-stopping loss",set
+all,objective,weighted multiclass cross-entropy (ordinal: weighted cumulative-logit likelihood),set
+all,model selection,val_select only (early stopping on weighted log loss),set
+all,decision rule,argmax of predicted probabilities,set
+all,seeds,"0,1,2,3,4",set
+all,precision,float32 inputs (ordinal: float64),set
+all,threads,4,set
+logreg,C / solver / max_iter,1.0 / lbfgs / 5000,C and solver default
+ordinal,L2 strength C / optimiser,1.0 / L-BFGS-B,set to match logreg
+rf,trees,500,other sklearn defaults unchanged
+"xgboost, lightgbm, catboost",learning rate / max rounds / patience,0.05 / 2000 / 100,other library defaults unchanged
+"mlp, ftt",optimiser / lr / weight decay / batch / max epochs / patience,AdamW / 0.0001 / 1e-05 / 256 / 200 / 20,set
+mlp,architecture,"hidden [256, 256, 256], ReLU, dropout 0.1",set
+ftt,architecture,"token dim 96, 3 blocks, 8 heads, dropout 0.1, pre-norm",set

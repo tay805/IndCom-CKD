@@ -1,0 +1,12 @@
+{
+ "fixed_on": "2026-12-11, before any run; attempt 7 of at most 7 new-method attempts on the same development folds (last attempt under the cap)",
+ "folds": "same leave-one-cycle-out folds and partitions as protocol.json; 2021-2023 not touched",
+ "idea": "weight development participants by temporal proximity of their cycle to the target cycle; for forward deployment (target 2021-2023) this is recency weighting",
+ "weights": "cycle order 2011-2012=0, 2013-2014=1, 2015-2016=2, 2017-2020=3 (2021-2023=4); proximity weight r = 0.5^(|order - target order| - 1); final sample weight = stage-balanced class weight x r, used in train and val_select (early stopping) and in threshold fitting on val_tune",
+ "models": "in each fold, retrain only that fold's frozen decision-rule components (tree and linear model from frozen_config.json) with the same settings and seeds 0-4; MLP uses per-sample weighted cross-entropy normalised by the sum of weights (equivalent to the original when r=1)",
+ "decision": "same w as the fold's frozen decision rule; thresholds refit with the phase3 rule using the weighted binary error",
+ "candidate_name": "i_recency",
+ "comparison": "i_recency vs decision rule, f_blend and CatBoost, pooled and per fold; paired sign-flip permutation test on stage-weighted macro-MAE plus cluster-level version, Holm over comparisons with i_recency; stage-stratified bootstrap 95% CI",
+ "claim_rule": "'better than the decision rule' only if Holm-corrected pooled p<0.05 and the CI excludes 0; in the paper also Holm-correct over all attempts",
+ "stop_rule": "if not better, report it, do not reuse 2021-2023; the 7-attempt cap is then reached"
+}

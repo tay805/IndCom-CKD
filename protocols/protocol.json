@@ -1,0 +1,17 @@
+{
+ "fixed_on": "2026-12-11, before any fold run",
+ "folds": "leave-one-cycle-out over 2011-2012, 2013-2014, 2015-2016, 2017-2020; in each fold, train/val_select/val_tune are those partitions of the other three cycles, and all participants of the held-out cycle are evaluated",
+ "baselines": ["logreg", "ordinal", "rf", "xgboost", "lightgbm", "catboost", "mlp", "ftt"],
+ "baseline_seeds": "0-4, except ftt seed 0 only (compute)",
+ "decision_rule": "phase3 procedure and search space re-run inside each fold on that fold's val_tune",
+ "candidates": {
+  "a_reg_fixed": "CatBoost regression on log eGFR, RMSE loss, stage-balanced weights, lr 0.05, max 2000 rounds, early stopping 100 on val_select; stage by KDIGO cut-offs 90/60/45/30",
+  "b_reg_tuned": "model a; each log cut-off shifted by an offset in {-0.20,-0.18,...,0.20} chosen separately on val_tune to minimise the class-weighted binary error at that cut-off, summed over seeds; ties -> offset closest to 0",
+  "c_cumulative": "four CatBoost binary models for stage>=k, stage-balanced weights, same boosting settings; stage by the phase3 threshold rule (same threshold grid and fitting rule) tuned on val_tune"
+ },
+ "selection_rule": "candidate with the lowest mean over the 4 folds of held-out macro-MAE (seed-mean); ties within 0.001 -> simpler in the order a, b, c",
+ "primary_metric": "macro-MAE",
+ "statistics": "per fold and pooled over folds: paired sign-flip permutation test on macro-MAE (stage-weighted) and cluster-level version, Holm over comparisons with the selected candidate; stage-stratified bootstrap CI; Wilcoxon on per-sample error as secondary",
+ "secondary_test": "selected candidate refit on all 2011-2020 development data and evaluated once on 2021-2023; this set was already used once and the paper says so",
+ "stop_rule": "if no candidate beats the decision rule under this protocol, report it and stop"
+}

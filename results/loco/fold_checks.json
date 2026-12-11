@@ -1,0 +1,54 @@
+{
+ "2011-2012": {
+  "n_heldout": 5107,
+  "n_fit": 19069,
+  "seqn_overlap": 0,
+  "cluster_overlap": 0,
+  "heldout_stage_counts": {
+   "0": 3298,
+   "1": 1407,
+   "2": 243,
+   "3": 104,
+   "4": 55
+  }
+ },
+ "2013-2014": {
+  "n_heldout": 5563,
+  "n_fit": 18613,
+  "seqn_overlap": 0,
+  "cluster_overlap": 0,
+  "heldout_stage_counts": {
+   "0": 3469,
+   "1": 1665,
+   "2": 261,
+   "3": 113,
+   "4": 55
+  }
+ },
+ "2015-2016": {
+  "n_heldout": 5325,
+  "n_fit": 18851,
+  "seqn_overlap": 0,
+  "cluster_overlap": 0,
+  "heldout_stage_counts": {
+   "0": 3483,
+   "1": 1463,
+   "2": 225,
+   "3": 110,
+   "4": 44
+  }
+ },
+ "2017-2020": {
+  "n_heldout": 8181,
+  "n_fit": 15995,
+  "seqn_overlap": 0,
+  "cluster_overlap": 0,
+  "heldout_stage_counts": {
+   "0": 5382,
+   "1": 2162,
+   "2": 405,
+   "3": 143,
+   "4": 89
+  }
+ }
+}

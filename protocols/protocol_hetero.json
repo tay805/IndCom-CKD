@@ -1,0 +1,11 @@
+{
+ "fixed_on": "2026-12-11, before any run; attempt 6 of at most 7 new-method attempts on the same development folds",
+ "folds": "same leave-one-cycle-out folds and partitions as protocol.json; 2021-2023 not touched",
+ "model": "as protocol_eq.json but CatBoost loss RMSEWithUncertainty on log harmonised creatinine: predicts a per-person mean mu and standard deviation sigma = exp(raw second output); early stopping on val_select with the same loss; seeds 0-4; stage-balanced weights",
+ "equation": "exact CKD-EPI 2021 inversion as protocol_eq.json, with per-person sigma",
+ "primary_candidate": "h_blend: procedure of protocol_blend.json (v grid 0-1 step 0.1, thresholds refit, selection on val_tune, ties -> smallest v) with the per-person-sigma equation probabilities in place of the global-sigma ones",
+ "secondary_candidate": "h_eq_thr: equation probabilities alone with the phase3 threshold rule (as e_eq_thr); reported, not used for the claim",
+ "comparison": "h_blend vs decision rule, f_blend and CatBoost, pooled and per fold; paired sign-flip permutation test on stage-weighted macro-MAE plus cluster-level version, Holm over comparisons with h_blend; stage-stratified bootstrap 95% CI",
+ "claim_rule": "'better than the decision rule' only if Holm-corrected pooled p<0.05 and the CI excludes 0; in the paper also Holm-correct over all attempts",
+ "stop_rule": "if not better, report it, do not reuse 2021-2023"
+}

@@ -1,0 +1,11 @@
+{
+ "fixed_on": "2026-12-11, before any run; attempt 5 of at most 7 new-method attempts on the same development folds (cap agreed 2026-12-11)",
+ "folds": "same leave-one-cycle-out folds and partitions as protocol.json; 2021-2023 not touched",
+ "scores": "per fold and seed: the decision rule's combined cumulative probabilities (that fold's frozen tree, linear model and w, unchanged)",
+ "thresholds": "for each cut-off k separately, t_k in grid 0.10-0.90 step 0.05 minimising the MAXIMUM over the development cycles present in val_tune of the within-cycle class-weighted (1/(K n_class_in_cycle)) binary error at cut-off k, summed over seeds; ties -> closest to 0.5",
+ "candidate_name": "g_robust",
+ "comparison": "g_robust vs decision rule, f_blend and CatBoost, pooled over folds and per fold; paired sign-flip permutation test on stage-weighted macro-MAE plus cluster-level version, Holm over comparisons with g_robust; stage-stratified bootstrap 95% CI",
+ "claim_rule": "'better than the decision rule' only if Holm-corrected pooled permutation p<0.05 and the CI excludes 0; in the paper, additionally Holm-correct the pooled p over all attempts",
+ "stop_rule": "if not better than the decision rule, report it, do not reuse 2021-2023",
+ "secondary_test": "only if better: refit on all 2011-2020 and evaluate once on 2021-2023 (already opened once; disclosed)"
+}

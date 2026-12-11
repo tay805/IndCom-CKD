@@ -1,0 +1,18 @@
+{
+ "fixed_on": "2026-12-11, before any run of the methods below; our method cc_lac_hull is frozen as in protocol_confirm.json and is not changed",
+ "question": "how cc_lac_hull compares with current published conformal methods for ordinal or class-wise coverage, on the same point model and calibration data",
+ "methods": {
+  "cc_lac_hull": "ours, frozen (protocol_confirm.json)",
+  "oaps": "Ordinal APS, Lu et al. 2022 style (marginal), as protocol_conformal.json",
+  "min_cps": "Zhang et al. 2025 (arXiv 2511.16845): per person, the shortest contiguous interval that contains the most probable stage and has probability mass >= tau (ties -> larger mass); tau = smallest value on a 1001-point grid in [0,1] with calibration coverage >= ceil((n+1)(1-alpha))/n",
+  "rps": "Haas et al. 2026 (arXiv 2606.24959): score = ranked probability score of candidate y, (1/(K-1)) sum_k (F(k) - 1{y<=k})^2; marginal split conformal quantile at ceil((n+1)(1-alpha))/n; set = {y: score <= q}; contiguity checked and reported",
+  "rc3p": "Shi et al. NeurIPS 2024 (arXiv 2406.06818), option II: non-randomised APS score; per stage y, k(y) = min{k: calibration top-k error of stage y < alpha}, alpha_y = alpha - that error; class-wise quantile ceil((1-alpha_y)(n_y+1))-th smallest; include y if APS <= quantile and rank(y) <= k(y); published form (may be non-contiguous)",
+  "pas": "Ding et al. 2025 (arXiv 2507.06867), standard (marginal) conformal with prevalence-adjusted score -P(y|x)/prevalence(y), prevalence from the calibration set; published form (may be non-contiguous)",
+  "cc_oaps": "class-conditional OAPS + hull (Chakraborty et al. 2024 style), as protocol_conformal.json"
+ },
+ "data": "development: the 4 leave-one-cycle-out folds (calibrate on val_tune, evaluate held-out cycle); final: results_v2 val_tune -> 2021-2023 (baselines evaluated once; nothing tuned on 2021-2023)",
+ "alpha": "primary 0.10; also 0.05",
+ "metrics": "coverage overall and per stage (95% Wilson CI), worst-stage coverage, mean set size overall and per stage, share of non-contiguous sets",
+ "tests": "per person seed-mean; paired sign-flip permutation (10,000) of cc_lac_hull vs each other method on G4-5 coverage and on set size; Holm over the other methods within each endpoint; bootstrap 95% CI",
+ "claim_rule": "ours 'better' than X on an endpoint only if Holm p<0.05 and the CI excludes 0 in our favour; where X has higher coverage or smaller sets, that is reported as X better; no overall 'better' claim unless ours is at least as good on coverage of every stage (CI overlap) and better on G4-5 coverage or set size"
+}
