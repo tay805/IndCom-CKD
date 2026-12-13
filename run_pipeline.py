@@ -199,7 +199,7 @@ for name, fn in STAGES:
         run(cmd)
         mark.write_text(" ".join(cmd))
         n_run += 1
-    if n_run and name not in ("download", "collect"):
-        dirty = True
+        if name not in ("download", "collect"):
+            dirty = True
     print(f"stage {name}: {n_run} step(s) run", flush=True)
 print("pipeline complete:", FINAL)

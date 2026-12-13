@@ -40,7 +40,7 @@ Google Colab:
 ## Resumability and data safety
 
 - Every output is written directly under the output folder. On Colab this folder is on Google Drive, so a lost runtime loses nothing that was already written.
-- Each step writes a marker in `_state/` only after it has finished successfully. A step whose marker exists is skipped. If any step of a stage is run again, all later steps are re-run so that results always match their inputs.
+- Each step writes a marker in `_state/` only after it has finished successfully. A step whose marker exists is skipped. If any step is run again, every later step is re-run so that results always match their inputs; steps whose saved models or outputs are still valid skip their own work.
 - Each trained model is saved with a fingerprint of its training data, code and settings. A model is retrained only if one of these changes; predictions are recomputed only for data partitions whose content changed.
 - Downloads are written to a temporary file and renamed only after the file has been checked as a valid NHANES transport file.
 - A full log of every step is appended to `_state/log.txt`.

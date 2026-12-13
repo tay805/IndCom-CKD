@@ -38,7 +38,7 @@ def oaps_scores(P):
         mass = mass + np.where(gl, pl, 0) + np.where(gh, ph, 0)
         S[r[gl], lo[gl]] = mass[gl]
         S[r[gh], hi[gh]] = mass[gh]
-    return S
+    return np.round(S, 9)
 
 
 def hull(inc, P):
@@ -85,7 +85,7 @@ def intervals(P):
         for l in range(0, K - L + 1):
             h = l + L - 1
             ok = (mode >= l) & (mode <= h)
-            m = cs[:, h + 1] - cs[:, l]
+            m = np.round(cs[:, h + 1] - cs[:, l], 9)
             better = ok & (m > bm)
             bm = np.where(better, m, bm)
             bl = np.where(better, l, bl)
@@ -134,7 +134,7 @@ def rps(P):
     for y in range(K):
         ind = (y <= np.arange(K - 1)).astype(float)
         S[:, y] = ((F - ind[None, :]) ** 2).mean(1)
-    return S
+    return np.round(S, 9)
 
 
 def m_rps(Pc, yc, Pt, a):
@@ -147,7 +147,7 @@ def aps(P):
     rank = np.empty_like(o)
     np.put_along_axis(rank, o, np.arange(K)[None, :].repeat(len(P), 0), 1)
     ps = np.take_along_axis(P, o, 1).cumsum(1)
-    return np.take_along_axis(ps, rank, 1), rank + 1
+    return np.round(np.take_along_axis(ps, rank, 1), 9), rank + 1
 
 
 def m_rc3p(Pc, yc, Pt, a):
@@ -176,6 +176,7 @@ for s in SEEDS:
     pc = pd.read_csv(RUNS / "proposed" / f"seed{s}" / "pred_val_tune.csv")
     pt = pd.read_csv(RUNS / "proposed" / f"seed{s}" / "pred_test.csv")
     Pc, Pt = pc[[f"p{k}" for k in range(K)]].values, pt[[f"p{k}" for k in range(K)]].values
+    Pc, Pt = Pc / Pc.sum(1, keepdims=True), Pt / Pt.sum(1, keepdims=True)
     yc, yt = pc["stage"].values, pt["stage"].values
     for a in ALPHAS:
         for name, f in METHODS.items():

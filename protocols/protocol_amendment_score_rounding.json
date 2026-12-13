@@ -1,0 +1,10 @@
+{
+ "fixed_on": "2026-12-12, after a rerun on a second machine showed that the class-wise OAPS and RC3P set sizes changed by up to 0.12 stages on identical stage probabilities",
+ "cause": "these scores are cumulative probability sums; many equal 1.0 up to floating-point error, so summation-order differences between machines change which side of a calibration quantile they fall on",
+ "change": "all conformity scores built from cumulative sums (OAPS in oaps, cc_oaps, w_oaps, sc_shift; APS in rc3p; ranked probability score in rps; interval masses in min_cps) are rounded to 9 decimal places before quantiles and comparisons",
+ "unchanged": "our method cc_lac_hull (score -P(stage=y|x), no cumulative sum), all point models, all thresholds, alpha levels, endpoints and tests",
+ "check": "every method's per-person sets must be identical when the stage probabilities are perturbed by independent noise of size 1e-12",
+ "reporting": "before/after values for every method are shown to the authors before the paper uses them",
+ "change_2": "the comparison with published methods (sota_cp.py) now renormalises each person's stage probabilities to sum to 1 before computing scores, as ranges.py already did; the saved probabilities are rounded to 6 significant digits, so their sums differ from 1 by up to about 1e-6, which broke ties at a cumulative mass of 1 arbitrarily",
+ "consequence": "with exact ties at a cumulative mass of 1, class-conditional OAPS includes stage G4-5 for nearly everyone; this is the method's behaviour in exact arithmetic and is reported as such"
+}

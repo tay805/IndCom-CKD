@@ -37,7 +37,7 @@ def scores(P):
         mass = mass + np.where(gl, pl, 0) + np.where(gh, ph, 0)
         S[r[gl], lo[gl]] = mass[gl]
         S[r[gh], hi[gh]] = mass[gh]
-    return S
+    return np.round(S, 9)
 
 
 def wquant(cs, cw, tw, alpha):
