@@ -13,6 +13,7 @@ TMP = BASE / "_tmp"
 STATE.mkdir(parents=True, exist_ok=True)
 TMP.mkdir(parents=True, exist_ok=True)
 RAW, MAIN, LOCO, RANGES, FINAL = BASE / "raw", BASE / "main", BASE / "loco", BASE / "ranges", BASE / "final_results"
+AGE = BASE / "age_ranges"
 DEV = ["2011-2012", "2013-2014", "2015-2016", "2017-2020"]
 BASELINES = ["logreg", "ordinal", "rf", "xgboost", "lightgbm", "catboost", "mlp", "ftt"]
 SEEDS = [0, 1, 2, 3, 4]
@@ -121,6 +122,19 @@ def stage_ranges():
     return cmds
 
 
+def stage_age_ranges():
+    return [py("eq_range.py", LOCO, AGE / "loco_eqrange"),
+            py("eq_range_stats.py", AGE / "loco_eqrange"),
+            py("eq_age.py", LOCO, AGE / "loco_age"),
+            py("eq_age_stats.py", AGE / "loco_age", "eq_age", "prob_age"),
+            py("age_confirm.py", MAIN / "runs", MAIN / "data", AGE / "confirm_2021_2023"),
+            py("eq_age_stats.py", AGE / "confirm_2021_2023", "prob_age", "oaps"),
+            py("age_vs_sota.py", RANGES / "sota_2021_2023" / "per_person_seed.csv.gz", AGE / "confirm_2021_2023" / "per_person_seed.csv.gz",
+               MAIN / "data" / "cohort.csv", AGE / "vs_sota_2021_2023"),
+            py("shift_weighted_age.py", RANGES / "confirm_2021_2023" / "per_person_seed.csv.gz", MAIN / "data" / "cohort.csv", AGE / "vs_sota_2021_2023"),
+            py("make_fig_age.py", AGE / "vs_sota_2021_2023" / "coverage_stage_age.csv", AGE / "confirm_2021_2023" / "coverage_stage_age.csv", AGE / "figures")]
+
+
 FINAL_FILES = [
     "main/data/cohort_flow.csv", "main/data/split_checks.json", "main/harmonisation/harmonisation_label_changes.csv",
     "main/phase3/search_space.json", "main/phase3/frozen_config.json", "main/phase3/sensitivity_val_tune.csv", "main/phase3/ablation_thresholds.json",
@@ -130,7 +144,11 @@ FINAL_FILES = [
     "loco/pooled/phase4/subgroups.csv", "loco/pooled/phase4/error_correlations.csv", "loco/attempts_fold_macro_mae_seedmean.csv",
     "loco/pooled/all_attempts_vs_decision_rule.csv", "ranges/dev_pooled_stats", "ranges/confirm_2021_2023/coverage_summary.csv",
     "ranges/confirm_2021_2023/paired_tests_vs_cc_lac_hull.csv", "ranges/confirm_2021_2023/density_ratio_meta.json",
-    "ranges/sota_dev_pooled_stats", "ranges/sota_2021_2023_stats"]
+    "ranges/sota_dev_pooled_stats", "ranges/sota_2021_2023_stats",
+    "age_ranges/loco_eqrange/coverage_stage.csv", "age_ranges/loco_eqrange/coverage_stage_age.csv", "age_ranges/loco_eqrange/tests_eq_vs_opi.csv",
+    "age_ranges/loco_age/coverage_stage.csv", "age_ranges/loco_age/coverage_stage_age.csv", "age_ranges/loco_age/tests.csv",
+    "age_ranges/confirm_2021_2023/coverage_stage.csv", "age_ranges/confirm_2021_2023/coverage_stage_age.csv", "age_ranges/confirm_2021_2023/tests.csv",
+    "age_ranges/vs_sota_2021_2023", "age_ranges/figures"]
 
 
 def stage_collect():
@@ -139,7 +157,7 @@ def stage_collect():
 
 STAGES = [("download", stage_download), ("cohort", stage_cohort), ("benchmark", stage_benchmark), ("decision_rule", stage_decision_rule),
           ("loco_runs", stage_loco_runs), ("loco_eval", stage_loco_eval), ("robustness", stage_robustness), ("attempts", stage_attempts),
-          ("ranges", stage_ranges), ("collect", stage_collect)]
+          ("ranges", stage_ranges), ("age_ranges", stage_age_ranges), ("collect", stage_collect)]
 
 
 def key(cmd):

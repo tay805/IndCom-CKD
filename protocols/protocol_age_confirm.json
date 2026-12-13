@@ -1,0 +1,13 @@
+{
+ "fixed_on": "2026-12-13, after protocol_eqage.json on development folds; before any use of 2021-2023 for this method",
+ "status": "prob_age was the pre-specified ablation in protocol_eqage.json; it met all success criteria on development folds while the primary eq_age did not; the author chose to carry prob_age forward as an applied method (stage x age Mondrian calibration; special case of Kandinsky conformal prediction, arXiv 2502.17264). This is its single confirmatory test and the third use of 2021-2023.",
+ "method_prob_age": "score -P(stage = y | x) from the results_v2 decision rule (frozen CatBoost + ordinal, w 0.7); cells (stage, age band 18-39 / 40-59 / 60+), cells with n < 30 in val_tune merged by the rule in protocol_eqage.json; threshold ceil((n_c+1)(1-alpha))-th smallest score per cell; include y if score <= threshold of cell (y, age band); contiguous hull; if none, the most probable stage",
+ "calibration": "results_v2 val_tune (2011-2020)",
+ "target": "results_v2 test = 2021-2023, seeds 0-4",
+ "comparators": ["opi_cond (= cc_lac_hull, Chakraborty et al. conditional OPI)", "oaps (Ordinal APS)"],
+ "alpha": "primary 0.10; 0.05 and 0.20 secondary",
+ "primary_endpoints": ["coverage for G1 age 60+ (the largest failing cell on development folds)", "overall mean width"],
+ "secondary_endpoints": ["coverage per stage x age cell (n >= 30) with Wilson CIs", "worst-cell coverage", "coverage per stage"],
+ "tests": "paired sign-flip permutation (10,000) on per-person seed-mean values, prob_age vs opi_cond, Holm over the 2 primary endpoints; bootstrap 95% CI (2,000)",
+ "claim_rule": "claim improved age reliability only if G1 60+ coverage is higher than opi_cond with Holm p < 0.05 and CI excluding 0; report the width cost whatever it is; report every cell, including any that fall below target"
+}

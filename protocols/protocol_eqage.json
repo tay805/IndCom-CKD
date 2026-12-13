@@ -1,0 +1,20 @@
+{
+ "fixed_on": "2026-12-13, after protocol_eqrange.json failed its success rule and the author chose to add age-conditional calibration; before any run of this method; development folds only; 2021-2023 not used",
+ "method_eq_age": {
+   "score": "same as eq_range: log-creatinine distance from the raw_creg prediction to the person's CKD-EPI 2021 band for stage y",
+   "cells": "Mondrian cells (stage y, age band b), bands 18-39, 40-59, 60+ (age in years at exam)",
+   "pooling": "per stage, on val_tune counts: if cell 18-39 has n < 30 merge it into 40-59; then if 40-59 (possibly merged) has n < 30 merge it into 60+; then if 60+ has n < 30 merge it into the remaining neighbouring cell; if the stage still has one cell, that is the whole stage",
+   "calibration": "q_{y,c} = ceil((n_{y,c}+1)(1-alpha))-th smallest score among val_tune cases with stage y in cell c",
+   "set": "include y if s(x, y) <= q_{y, c(y, age)}; contiguous range from lowest to highest included stage; if none, the stage whose band contains the prediction",
+   "guarantee": "under exchangeability within each cell, coverage >= 1-alpha conditional on stage and age cell (Mondrian conformal; Kandinsky conformal prediction, Bairaktari et al. arXiv 2502.17264, covers this as a special case)"
+ },
+ "ablation_prob_age": "same cells, pooling and calibration, but score = -P(stage = y | x) from the decision rule (conditional OPI + age cells)",
+ "comparators": ["opi_cond", "oaps", "eq_range (failed variant, for reference)"],
+ "evaluation": "4 LOCO folds, seeds 0-4, held-out cycle, pooled; alpha 0.10 primary, 0.05 and 0.20 secondary",
+ "endpoints": "as protocol_eqrange.json: stage x age coverage with Wilson CIs (cells n >= 30), worst cell, mean width, stage coverage",
+ "tests": "paired sign-flip permutation (10,000), bootstrap 95% CI (2,000). Family 1 (eq_age vs opi_cond): G1 60+ coverage, overall width; Holm over 2. Family 2 (eq_age vs ablation_prob_age): worst-cell-defining coverage (G1 60+) and overall width; Holm over 2",
+ "success_rule": "ALL of: (a) G1 age 60+ coverage higher than opi_cond by >= 0.10, Holm p < 0.05; (b) worst-cell coverage (n >= 30) higher than opi_cond; (c) every stage's pooled coverage CI upper bound >= 0.90; (d) mean width at most 0.25 stages above opi_cond",
+ "equation_claim_rule": "the equation score is credited only if eq_age is better than ablation_prob_age on width or G1 60+ coverage with Holm p < 0.05 and not worse on the other; otherwise report that age calibration alone explains the gain",
+ "stop_rule": "if the success rule fails, report and stop; no redesign on these folds without a new approved protocol",
+ "next_if_success": "freeze and run once on 2021-2023 (third use; disclosed) after the author approves"
+}

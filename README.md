@@ -1,4 +1,4 @@
-# CKD severity staging without creatinine: benchmark, decision rule and stage-reliable prediction ranges
+# CKD severity staging without creatinine: benchmark, decision rule and stage-by-age prediction ranges
 
 This repository reproduces every result of the study from the public NHANES files. One resumable pipeline (`run_pipeline.py`) runs all steps; the notebook `notebooks/ckd_pipeline.ipynb` runs the same pipeline on Google Colab and keeps every output on Google Drive.
 
@@ -57,7 +57,8 @@ Google Colab:
 | `loco_eval` | Evaluates each held-out cycle and the pooled held-out predictions | `loco/fold_*/eval/`, `loco/fold_macro_mae_seedmean.csv`, `loco/pooled/eval/` |
 | `robustness` | Subgroup, difficulty and failure analysis on the 2021-2023 test set and on the pooled held-out cycles; input shift between periods | `main/phase4_test/`, `loco/pooled/phase4/`, `main/input_shift/` |
 | `attempts` | All further point-prediction methods that were tried on the leave-one-cycle-out folds, each under a protocol fixed before it was run (eGFR regression, cumulative CatBoost, equation-informed creatinine model, blending, cycle-robust thresholds, per-person uncertainty, temporal-proximity weighting), and their comparison with the decision rule with Holm correction over all attempts | `loco/attempts_fold_macro_mae_seedmean.csv`, `loco/pooled/all_attempts_vs_decision_rule.csv` |
-| `ranges` | Stage prediction ranges: the proposed stage-conditional contiguous method and conformal baselines on the development folds and once on 2021-2023; comparison with published ordinal and class-wise conformal methods | `ranges/` |
+| `ranges` | Stage prediction ranges: stage-conditional contiguous ranges (equivalent to the conditional ordinal prediction interval of Chakraborty et al., 2024) and conformal baselines on the development folds and once on 2021-2023; comparison with published ordinal and class-wise conformal methods | `ranges/` |
+| `age_ranges` | Stage-by-age prediction ranges: thresholds set within stage-by-age-band cells (18-39, 40-59, 60+; cells under 30 reference cases merged). The equation-based variants (`protocol_eqrange.json`, `protocol_eqage.json`) on the development folds, the frozen stage-by-age ranges once on 2021-2023 (`protocol_age_confirm.json`), the comparison with published methods, and Fig. 2 of the paper | `age_ranges/` |
 | `collect` | Copies the final result files to `final_results/` | `final_results/` |
 
 ## Data partitions

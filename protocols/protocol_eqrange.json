@@ -1,0 +1,23 @@
+{
+ "fixed_on": "2026-12-13, before any run of this method; development folds only; 2021-2023 not used",
+ "motivation": "conditional OPI (Chakraborty et al. 2024 = our earlier cc_lac_hull) under-covers by age on held-out development cycles: G1 age 60+ 0.488, G3a age <40 0.391 (new_method_2026-12-13/opi_coverage_by_stage_age_loco.csv)",
+ "method_eq_range": {
+   "point_model": "existing raw_creg CatBoost regression of log serum creatinine (inputs exclude creatinine), per fold and seed, trained on train, early-stopped on val_select",
+   "stage_bands": "for each person, the log-creatinine interval [b_lo(y), b_hi(y)] that CKD-EPI 2021 maps to stage y given that person's age and sex (eGFR cut-offs 90, 60, 45, 30; found by bisection on the monotone equation)",
+   "score": "s(x, y) = max(0, mu(x) - b_hi(y), b_lo(y) - mu(x)): distance in log-creatinine from the predicted value to the band of stage y",
+   "calibration": "class-conditional split conformal on val_tune: q_y = ceil((n_y+1)(1-alpha))-th smallest s(x_i, y_i) among val_tune cases with y_i = y",
+   "set": "include y if s(x, y) <= q_y; output the contiguous range from the lowest to the highest included stage; if none, the stage whose band contains mu(x)"
+ },
+ "comparators": {"opi_cond": "conditional OPI on decision-rule probabilities (identical to cc_lac_hull)", "oaps": "Ordinal APS on decision-rule probabilities"},
+ "evaluation": "each of the 4 LOCO folds, seeds 0-4, held-out cycle; pooled over folds; alpha 0.10 primary, 0.05 and 0.20 secondary",
+ "endpoints": {
+   "E1": "coverage in each stage x age band (18-39, 40-59, 60+) with Wilson 95% CI; cells with n >= 30 pooled",
+   "E2": "worst-cell coverage over cells with n >= 30",
+   "E3": "mean width (stages) overall and per stage",
+   "E4": "coverage in each stage overall"
+ },
+ "tests": "paired sign-flip permutation (10,000) on per-person seed-mean coverage within G1 age 60+ and on overall width, eq_range vs opi_cond; Holm over these 2; bootstrap 95% CI (2,000)",
+ "success_rule": "ALL of: (a) G1 age 60+ coverage higher than opi_cond by >= 0.10 with Holm p < 0.05; (b) worst-cell coverage (n >= 30) higher than opi_cond; (c) every stage's pooled coverage CI upper bound >= 0.90; (d) mean width at most 0.25 stages above opi_cond",
+ "stop_rule": "if the success rule fails, report the result and do not tune or redesign on the same folds without a new protocol approved by the author",
+ "next_if_success": "freeze and run once on 2021-2023 (third use of that cycle; disclosed) after the author approves"
+}
